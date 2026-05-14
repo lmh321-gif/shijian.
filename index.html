@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的专属主页</title>
+    <style>
+        /* 基础样式 */
+        :root {
+            --bg-color: #f0f2f5;
+            --text-color: #333;
+            --card-bg: white;
+            --btn-bg: #2196F3;
+            --btn-text: white;
+        }
+
+        /* 夜间模式变量 */
+        .dark-mode {
+            --bg-color: #1a1a2e;
+            --text-color: #eee;
+            --card-bg: #16213e;
+            --btn-bg: #e94560;
+            --btn-text: white;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 40px 60px;
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* 时钟样式 */
+        .clock {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 30px 0;
+            letter-spacing: 3px;
+        }
+
+        /* 按钮样式 */
+        #toggleBtn {
+            padding: 12px 24px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        #toggleBtn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>欢迎来到我的主页 👋</h1>
+        <div class="clock" id="clock">00:00:00</div>
+        <button id="toggleBtn">切换夜间模式</button>
+    </div>
+
+    <script>
+        // 1. 实时时钟功能
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        // 页面加载时立即更新一次时钟
+        updateClock();
+        // 每秒更新一次
+        setInterval(updateClock, 1000);
+
+        // 2. 夜间模式切换功能
+        const toggleBtn = document.getElementById('toggleBtn');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            // 更新按钮文字
+            if (document.body.classList.contains('dark-mode')) {
+                toggleBtn.textContent = '切换日间模式';
+            } else {
+                toggleBtn.textContent = '切换夜间模式';
+            }
+        });
+    </script>
+</body>
+</html>
